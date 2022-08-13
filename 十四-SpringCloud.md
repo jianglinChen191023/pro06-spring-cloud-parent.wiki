@@ -1,24 +1,21 @@
 - [十四 SpringCloud](#十四-springcloud)
-    - [1. SpringCloud 组件](#1-springcloud-组件)
-    - [2. SpringCloud 版本说明](#2-springcloud-版本说明)
-    - [3. 目标1: 准备基础测试环境](#3-目标-1-准备基础测试环境)
-        - [3.1 结构](#3-1-结构)
-        - [3.2 创建父工程](#3-2-创建父工程)
-            - [3.2.1 `pom.xml` 文件配置](#3-2-1-pom-xml文件配置)
-        - [3.3 创建通用工程 - 子](#3-3-创建通用工程---子)
-        - [3.4 创建提供者工程 - 子](#3-4-创建提供者工程---子)
-        - [3.5 创建消费者工程 - 子](#3-5-创建消费者工程---子)
-    - [4. 目标2: 创建`Eureka`注册中心](#4目标-2创建-eureka注册中心)
-        - [4.1 子目标1: 创建`Eureka`注册中心工程 - 子](#4-1子目标-1创建-eureka注册中心工程---子)
-        - [4.2 子目标2: 将`provider`注册到`Eureka`](#4-2子目标-2将-provider注册到-eureka)
-
+  - [1. SpringCloud 组件](#1-springcloud-组件)
+  - [2. SpringCloud 版本说明](#2-springcloud-版本说明)
+  - [3. 目标1: 准备基础测试环境](#3-目标1-准备基础测试环境)
+    - [3.1 结构](#31-结构)
+    - [3.2 创建父工程](#32-创建父工程)
+      - [3.2.1 `pom.xml` 文件配置](#321-pomxml-文件配置)
+    - [3.3 创建通用工程 - 子](#33-创建通用工程---子)
+    - [3.4 创建提供者工程 - 子](#34-创建提供者工程---子)
+    - [3.5 创建消费者工程 - 子](#35-创建消费者工程---子)
+  - [4. 目标2: 创建`Eureka`注册中心](#4-目标2-创建eureka注册中心)
+    - [4.1 子目标1: 创建`Eureka`注册中心工程 - 子](#41-子目标1-创建eureka注册中心工程---子)
+    - [4.2 子目标2: 将`provider`注册到`Eureka`](#42-子目标2-将provider注册到eureka)
 
 # 十四 SpringCloud
 
->SpringCloud 核心  -
->- 基于 `HTTP` 协议,  这是它和 `Dubbo` 最本质的区别。`Dubbo` 的核心是基于 `RPC`
-
-
+> SpringCloud 核心 -
+>- 基于 `HTTP` 协议, 这是它和 `Dubbo` 最本质的区别。`Dubbo` 的核心是基于 `RPC`
 
 ## 1. SpringCloud 组件
 
@@ -38,11 +35,7 @@
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660006005060-1f674eeb-cd8c-4b5d-8380-7586d26a2b19.png)
 
-
-
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660006040099-0a58c5cd-ce4e-4799-acc5-7ebe598302f3.png)
-
-
 
 - `Hystrix`
 
@@ -51,8 +44,6 @@
 - `Zuul`统一的一个入口
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660006320992-c5dffbcb-596c-4806-bb21-0d201d584dce.png)
-
-
 
 ## 2. SpringCloud 版本说明
 
@@ -64,8 +55,6 @@
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660007197186-787ae2c9-7265-4b5f-bc14-450eaa1d5ce7.png)
 
-
-
 ## 3. 目标1: 准备基础测试环境
 
 `git checkout -b 14.0.0_spring_cloud`
@@ -73,8 +62,6 @@
 ### 3.1 结构
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660032190626-e8e7c6c1-cc13-4bb5-b294-88d521f8131a.png)
-
-
 
 ### 3.2 创建父工程
 
@@ -89,30 +76,29 @@
 #### 3.2.1 `pom.xml` 文件配置
 
 ```xml
+
 <dependencyManagement>
-  <dependencies>
-    <!-- 导入 SpringCloud 需要使用的依赖信息 -->
-    <dependency>
-      <groupId>org.springframework.cloud</groupId>
-      <artifactId>spring-cloud-dependencies</artifactId>
-      <version>Greenwich.SR2</version>
-      <type>pom</type>
-      <!-- import 依赖范围表示将 spring-cloud-dependencies 包中的依赖信息导入 -->
-      <scope>import</scope>
-    </dependency>
-    <!-- 导入 SpringBoot 需要使用的依赖信息 -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-dependencies</artifactId>
-      <version>2.1.6.RELEASE</version>
-      <type>pom</type>
-      <scope>import</scope>
-    </dependency>
-  </dependencies>  
+    <dependencies>
+        <!-- 导入 SpringCloud 需要使用的依赖信息 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>Greenwich.SR2</version>
+            <type>pom</type>
+            <!-- import 依赖范围表示将 spring-cloud-dependencies 包中的依赖信息导入 -->
+            <scope>import</scope>
+        </dependency>
+        <!-- 导入 SpringBoot 需要使用的依赖信息 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-dependencies</artifactId>
+            <version>2.1.6.RELEASE</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
 </dependencyManagement>
 ```
-
-
 
 ### 3.3 创建通用工程 - 子
 
@@ -172,11 +158,9 @@ public class Employee {
     public void setEmpSalary(Double empSalary) {
         this.empSalary = empSalary;
     }
-    
+
 }
 ```
-
-
 
 ### 3.4 创建提供者工程 - 子
 
@@ -193,6 +177,7 @@ public class Employee {
 - `pom.xml`
 
 ```xml
+
 <dependencies>
     <dependency>
         <groupId>org.springframework.boot</groupId>
@@ -216,11 +201,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class AtguiguMainType {
-    
+
     public static void main(String[] args) {
         SpringApplication.run(AtguiguMainType.class, args);
     }
-    
+
 }
 ```
 
@@ -251,8 +236,6 @@ public class EmployeeHandler {
 }
 ```
 
-
-
 ### 3.5 创建消费者工程 - 子
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660221999435-ce6d2813-8941-4501-ba62-e2ebfff5c2c8.png)
@@ -268,6 +251,7 @@ public class EmployeeHandler {
 - `pom.xml`
 
 ```xml
+
 <dependencies>
     <dependency>
         <groupId>org.springframework.boot</groupId>
@@ -291,7 +275,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class AtguiguMainType {
-    
+
     public static void main(String[] args) {
         SpringApplication.run(AtguiguMainType.class, args);
     }
@@ -374,6 +358,7 @@ server:
 - 加入依赖信息
 
 ```xml
+
 <dependencies>
     <dependency>
         <groupId>org.springframework.cloud</groupId>
@@ -399,7 +384,7 @@ public class AtguiguMainType {
     public static void main(String[] args) {
         SpringApplication.run(AtguiguMainType.class, args);
     }
-    
+
 }
 ```
 
@@ -422,8 +407,6 @@ eureka:
       defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka
 ```
 
-
-
 ### 4.2 子目标2: 将`provider`注册到`Eureka`
 
 ![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1660225306101-05ca8475-73bb-486a-b7eb-e38e09fbd89d.png)
@@ -437,9 +420,10 @@ eureka:
 - 加入依赖
 
 ```xml
+
 <dependency>
-  <groupId>org.springframework.cloud</groupId>
-  <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
 </dependency>
 ```
 
